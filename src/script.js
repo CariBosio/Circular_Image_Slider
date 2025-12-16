@@ -1,16 +1,16 @@
 import { gsap } from "gsap";
 
 const widgets = [
-  { image: "../public/assets/01.jpg", name: "Magnetic" },
-  { image: "../public/assets/02.jpg", name: "Genuine" },
-  { image: "../public/assets/03.jpg", name: "Modern" },
-  { image: "../public/assets/04.jpg", name: "Enigmatic" },
-  { image: "../public/assets/05.jpg", name: "Sophisticated" },
-  { image: "../public/assets/06.jpg", name: "Dreamy" },
-  { image: "../public/assets/07.jpg", name: "Vibrant" },
-  { image: "../public/assets/08.jpg", name: "Authentic" },
-  { image: "../public/assets/09.jpg", name: "Spontaneous" },
-  { image: "../public/assets/10.jpg", name: "Fascinating" },
+  { image: "/assets/01.jpg", name: "Magnetic" },
+  { image: "/assets/02.jpg", name: "Genuine" },
+  { image: "/assets/03.jpg", name: "Modern" },
+  { image: "/assets/04.jpg", name: "Enigmatic" },
+  { image: "/assets/05.jpg", name: "Sophisticated" },
+  { image: "/assets/06.jpg", name: "Dreamy" },
+  { image: "/assets/07.jpg", name: "Vibrant" },
+  { image: "/assets/08.jpg", name: "Authentic" },
+  { image: "/assets/09.jpg", name: "Spontaneous" },
+  { image: "/assets/10.jpg", name: "Fascinating" },
 ];
 
 const lerp = (a, b, t) => a + (b - a) * t;
