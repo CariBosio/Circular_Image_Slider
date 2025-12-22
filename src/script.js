@@ -13,6 +13,54 @@ const widgets = [
   { image: "/assets/10.jpg", name: "Fascinating" },
 ];
 
+//INTRO ANIMATION
+
+const introTl = gsap.timeline();
+
+introTl
+  .to(".intro-title", {
+    opacity: 1,
+    scale: 1,
+    duration: 2, // Un poco más lento para que sea suave
+    ease: "power2.out",
+    y: 0,
+  })
+
+  .to(".intro-title", {
+    scale: 10,
+    opacity: 0,
+    duration: 2,
+    ease: "power4.in",
+    delay: 2,
+  })
+
+  .to(
+    ".intro-overlay",
+    {
+      opacity: 0,
+      duration: 1,
+      pointerEvents: "none",
+      onComplete: () => {
+        document.querySelector(".intro-overlay").style.display = "none";
+      },
+    },
+    "-=0.5"
+  )
+
+  .to(
+    ".widgets",
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 1.5,
+      ease: "elastic.out(1, 0.75)",
+    },
+    "-=1"
+  );
+
+
+//SVG WHEEL ANIMATION 
+
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const createSVG = (type, attrs = {}) => {
@@ -151,27 +199,31 @@ const animate = () => {
   lastTime = currentTime;
   deltaTime = Math.min(deltaTime, 0.1);
 
-  targetIndicatorRotation +=  18 * deltaTime;
-  targetSpinnerRotation -=  18 * 0.25 * deltaTime;
+  targetIndicatorRotation += 18 * deltaTime;
+  targetSpinnerRotation -= 18 * 0.25 * deltaTime;
 
   currentIndicatorRotation = lerp(
-    currentIndicatorRotation, 
+    currentIndicatorRotation,
     targetIndicatorRotation,
     0.1
-);
+  );
   currentSpinnerRotation = lerp(
-    currentSpinnerRotation, 
-    targetSpinnerRotation, 
+    currentSpinnerRotation,
+    targetSpinnerRotation,
     0.1
-);
+  );
 
   document
-  .getElementById("widget-indicator")
-  .setAttribute("transform", `rotate(${currentIndicatorRotation % 360} ${centerX} ${centerY})`);
+    .getElementById("widget-indicator")
+    .setAttribute(
+      "transform",
+      `rotate(${currentIndicatorRotation % 360} ${centerX} ${centerY})`
+    );
 
-  svg.querySelectorAll("[data-segment]").forEach((seg) =>{
-    seg.setAttribute("transform", `rotate(${currentSpinnerRotation % 360} ${centerX} ${centerY})`
-
+  svg.querySelectorAll("[data-segment]").forEach((seg) => {
+    seg.setAttribute(
+      "transform",
+      `rotate(${currentSpinnerRotation % 360} ${centerX} ${centerY})`
     );
   });
   updateContent();
@@ -182,25 +234,27 @@ const animate = () => {
 //INDICATOR
 
 const innerRadius = outerRadius * 0.625;
-const widgetIndicator = createSVG("line", { 
-    id: "widget-indicator",
-    x1: centerX,
-    y1: centerY - innerRadius * 0.85,
-    x2: centerX,
-    y2: centerY - outerRadius * 1.05,
- });
+const widgetIndicator = createSVG("line", {
+  id: "widget-indicator",
+  x1: centerX,
+  y1: centerY - innerRadius * 0.85,
+  x2: centerX,
+  y2: centerY - outerRadius * 1.05,
+});
 
- svg.appendChild(widgetIndicator);
+svg.appendChild(widgetIndicator);
 
- animate();
+animate();
 
- window.addEventListener("wheel", (e) => {
+window.addEventListener(
+  "wheel",
+  (e) => {
     e.preventDefault();
     const delta = e.deltaY * 0.05;
     targetIndicatorRotation += delta;
     targetSpinnerRotation -= delta;
- },
- {passive: false}
+  },
+  { passive: false }
 );
 
 window.addEventListener("resize", () => {
@@ -208,15 +262,15 @@ window.addEventListener("resize", () => {
   createWidgetSpinner();
 
   const innerRadius = outerRadius * 0.625;
-  const widgetIndicator = createSVG("line", { 
+  const widgetIndicator = createSVG("line", {
     id: "widget-indicator",
     x1: centerX,
     y1: centerY - innerRadius * 0.85,
     x2: centerX,
     y2: centerY - outerRadius * 1.05,
- });
+  });
 
- svg.appendChild(widgetIndicator);
-})
+  svg.appendChild(widgetIndicator);
+});
 
 
